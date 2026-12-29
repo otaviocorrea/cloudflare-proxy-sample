@@ -4,3 +4,4 @@ wrangler.jsonc
 .env*
 .dev.vars*
 .DS_Store
+snapshot.html

@@ -1,0 +1,23 @@
+/* Aparência da vitrine. O painel permite desligar apenas estas regras. */
+body[data-theme="demo"],
+body[data-theme="demo"] main {
+  background: #f3eeff !important;
+}
+
+[data-theme="demo"] [data-testid="product-card"] {
+  background: white;
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: 0 6px 22px #48289120;
+  border: 1px solid #dfd1ff;
+}
+
+[data-theme="demo"] img.aspect-square {
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+[data-theme="demo"] [data-testid="product-card"] a {
+  color: #5826ac !important;
+}
