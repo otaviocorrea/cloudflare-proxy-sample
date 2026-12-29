@@ -1,23 +1,19 @@
-/* Aparência da vitrine. O painel permite desligar apenas estas regras. */
-body[data-theme="demo"],
-body[data-theme="demo"] main {
-  background: #f3eeff !important;
-}
-
-[data-theme="demo"] [data-testid="product-card"] {
-  background: white;
-  border-radius: 20px;
-  padding: 10px;
-  box-shadow: 0 6px 22px #48289120;
-  border: 1px solid #dfd1ff;
-}
-
-[data-theme="demo"] img.aspect-square {
+#compare {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 40;
+  max-width: min(270px, 75vw);
+  padding: 8px 12px;
+  background: #201633;
+  color: white;
   border-radius: 14px;
-  object-fit: cover;
-  object-position: 50% 20%;
+  box-shadow: 0 6px 28px #13012544;
+  font: 14px/1.4 system-ui;
+  text-align: center;
 }
-
-[data-theme="demo"] [data-testid="product-card"] a {
-  color: #5826ac !important;
-}
+#compare button { color: #cfff65; cursor: pointer; font-weight: bold; }
+#compare small { display: block; font-size: 10px; }
+#compare a { text-decoration: underline; }
+html.chimbinha img.aspect-square { object-fit: cover; object-position: 50% 20%; border-radius: 14px; }
+html:not(.chimbinha) #compare small { display: none; }

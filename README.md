@@ -1,26 +1,25 @@
 # Cloudflare Proxy Sample
 
-Demonstração de uma vitrine em modo de leitura com Workers e HTMLRewriter. A rota / aplica CSS e alterna duas fotos nos elementos img.aspect-square. Use /?original para comparar com a página sem essas alterações. As duas versões desativam scripts da origem, links da loja e submissão de formulários.
+O Worker encaminha a navegação a uma única loja configurada em ORIGIN. O navegador mantém a preferência de exibir ou ocultar as fotos. O botão não recarrega a página.
 
-## Uso
+## Apresentação
 
-Com Node.js e npm instalados, execute
+1. [worker.js](worker.js) encaminha requisições, mantém cookies de sessão separados e reescreve links e formulários da origem.
+2. [panel.html](templates/panel.html) define o botão e os créditos.
+3. [custom.css](public/custom.css) controla o painel e o enquadramento.
+4. [custom.js](public/custom.js) troca as fotos quadradas e restaura os atributos originais. Também observa atualizações dinâmicas da loja.
 
-```sh
-npm ci
-cp wrangler.example.jsonc wrangler.jsonc
-touch snapshot.html
-```
+## Workers Builds
 
-Edite somente o arquivo local wrangler.jsonc. Defina name, routes[0].pattern e vars.ORIGIN com o nome do Worker, o subdomínio da sua zona e a URL pública completa da página autorizada. Se tiver várias contas, informe também account_id. Mantenha esse arquivo fora do Git.
+Conecte a branch main ao Worker existente. Configure a variável de build WORKER_NAME com o nome exato do Worker. Use a raiz do repositório, npm run build e npm run deploy. O build cria wrangler.jsonc em um checkout limpo. O deploy preserva as variáveis existentes. Mantenha o domínio personalizado no painel e ORIGIN nas variáveis de execução do Worker, com a URL completa da vitrine.
 
-```sh
-npx wrangler dev
-npx wrangler login
-npx wrangler deploy
-```
+## Desenvolvimento local
 
-A origem precisa entregar HTML já renderizado com URLs absolutas para os recursos. Ajuste os seletores em worker.js conforme a loja. O domínio de origem pode aparecer no HTML entregue ao navegador. Não use páginas privadas ou com dados personalizados.
+Execute npm ci e copie wrangler.example.jsonc para wrangler.jsonc. Configure o nome, a rota e ORIGIN no arquivo ignorado pelo Git. Execute npx wrangler dev. Para testar cookies Secure, use HTTPS. Não rode o build da integração sobre uma configuração local existente.
+
+## Limites
+
+Use uma loja autorizada e contas de teste. O proxy não armazena respostas em cache. Cookies de sessão Secure com caminho raiz recebem um prefixo específico do proxy. Integrações externas, URLs geradas por scripts e provedores de pagamento podem exigir configuração própria. Valide o checkout em homologação antes de usar dados reais.
 
 ## Fotos de Chimbinha
 
@@ -29,11 +28,3 @@ A origem precisa entregar HTML já renderizado com URLs absolutas para os recurs
 
 O CSS enquadra as fotos em quadrados. Os arquivos mantêm as licenças indicadas.
 
-## Roteiro da apresentação
-
-1. Em [worker.js](worker.js), mostre como o Worker busca a página e troca as imagens antes de responder.
-2. Abra [panel.html](templates/panel.html) para mostrar o painel inserido no HTML. O [panel.css](public/panel.css) mantém os controles visíveis.
-3. Em [custom.css](public/custom.css), mostre o fundo e os cartões. Clique em **Pausar CSS** para manter as fotos e retirar o tema.
-4. Em [custom.js](public/custom.js), mostre como o botão altera o atributo data-theme no navegador. Use **Ver original** para restaurar também as fotos.
-
-O arquivo local snapshot.html pode ficar vazio ou conter o HTML público da vitrine autorizada. Ele entra no pacote do Worker e fica fora do Git. Se a origem falhar ou demorar mais de quatro segundos para enviar os cabeçalhos, o painel indica **Cópia local** quando a reserva está disponível. Recursos externos ainda dependem da rede.
